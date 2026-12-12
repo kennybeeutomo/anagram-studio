@@ -1,6 +1,6 @@
 class Word {
 	constructor(str) {
-		this.word = str.toLowerCase().trim().replaceAll(" ", "")
+		this.word = str.toLowerCase().replace(/[^a-z]/, "")
 		for (let letter of this.word) {
 			this.freq[letter]++
 		}

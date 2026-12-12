@@ -1,7 +1,7 @@
 import { Word } from "./word.js"
 
 function freq_difference(f1, f2) {
-	let freq = JSON.parse(JSON.stringify(f1))
+	let freq = { ...f1 }
 
 	for (let letter of "abcdefghijklmnopqrstuvwxyz") {
 		freq[letter] = f1[letter] - f2[letter]
@@ -21,7 +21,7 @@ function sort_words(a) {
 	a.sort((w1, w2) => {
 		const [s1, s2] = [w1.word, w2.word]
 		const [l1, l2] = [s1.length, s2.length]
-		return l1 === l2 ? s1 > s2 : l1 > l2
+		return l1 === l2 ? s1 - s2 : l1 - l2
 	})
 }
 

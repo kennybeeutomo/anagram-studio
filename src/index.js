@@ -13,11 +13,10 @@ const dictionary_textarea = document.getElementById("dictionary_textarea")
 
 function get_custom_words() {
 	const custom_words = []
-	const text = dictionary_textarea.value
-	for (let line of text.split(/\s+/)) {
-		if (line.length === 0) continue
-		const custom_word = line.toLowerCase()
-		custom_words.push(custom_word)
+	const text = dictionary_textarea.value.toLowerCase()
+	for (let word of text.split(/[^a-z]+/)) {
+		if (word.length === 0) continue
+		custom_words.push(word)
 	}
 	return custom_words
 }
