@@ -20,11 +20,20 @@
     />
   </head>
   <body>
-    <h1>Anagram Studio</h1>
-    <input id="word_input" />
-    <button id="confirm_button">Confirm</button>
-    <div hidden id="inputted_word"></div>
-    <div id="selected_words"></div>
-    <div id="anagram_words"></div>
+    <div id="dictionary_area" hidden>
+      <div>Add custom words to dictionary<br />(whitespace separated)</div>
+      <textarea id="dictionary_textarea" placeholder="custom words"></textarea>
+    </div>
+    <div id="topbar">
+      <button id="dictionary_button" class="button">Dictionary</button>
+    </div>
+    <div id="content">
+      <h1>Anagram Studio</h1>
+      <input id="word_input" />
+      <button id="confirm_button" class="button">Confirm</button>
+      <div hidden id="inputted_word"></div>
+      <div id="selected_words"></div>
+      <div id="anagram_words"></div>
+    </div>
   </body>
 </html>

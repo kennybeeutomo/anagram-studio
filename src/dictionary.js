@@ -1,4 +1,5 @@
-const english_words = [
+// https://www.mieliestronk.com/corncob_lowercase.txt
+const word_list = new Set([
 	"a",
 	"b",
 	"c",
@@ -58135,6 +58136,11 @@ const english_words = [
 	"zoos",
 	"zulu",
 	"zulus",
-]
+])
 
-export { english_words }
+function get_dictionary(custom_words) {
+	const custom_words_set = new Set(custom_words)
+	return word_list.union(custom_words_set)
+}
+
+export { get_dictionary }

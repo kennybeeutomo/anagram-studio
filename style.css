@@ -1,29 +1,55 @@
 * {
-	text-align: center;
 	font-family: "Architects Daughter";
 	font-weight: 800;
 	text-shadow: 1px 1px black;
 	color: white;
 }
 
+body {
+	background-image: url("images/blueprint_bg.jpg");
+	background-size: 100%;
+}
+
+#dictionary_button {
+	anchor-name: --dictionary-anchor;
+}
+
+#dictionary_area {
+	background-color: #001050;
+	padding: 8px;
+	border: 1px solid white;
+	margin: 8px;
+	position: fixed;
+	position-anchor: --dictionary-anchor;
+	position-area: bottom;
+}
+
+textarea {
+	color: black;
+	text-shadow: none;
+	font-weight: 400;
+	resize: none;
+	height: 200px;
+}
+
+#content {
+	text-align: center;
+	padding: 1% 5%;
+}
+
 h1 {
 	font-size: 40pt;
 }
 
-body {
-	background-image: url("images/blueprint_bg.jpg");
-	background-size: 100%;
-	padding: 1% 5%;
-}
-
 input {
+	text-align: center;
 	background: none;
 	border: none;
 	border-bottom: 3px solid white;
 	font-size: 24pt
 }
 
-#confirm_button {
+.button {
 	background-color: black;
 	border: 1px solid white;
 	font-size: 16pt;
