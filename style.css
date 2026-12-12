@@ -1,0 +1,53 @@
+* {
+	text-align: center;
+	font-family: "Architects Daughter";
+	font-weight: 800;
+	text-shadow: 1px 1px black;
+	color: white;
+}
+
+h1 {
+	font-size: 40pt;
+}
+
+body {
+	background-image: url("images/blueprint_bg.jpg");
+	background-size: 100%;
+	padding: 1% 5%;
+}
+
+input {
+	background: none;
+	border: none;
+	border-bottom: 3px solid white;
+	font-size: 24pt
+}
+
+#confirm_button {
+	background-color: black;
+	border: 1px solid white;
+	font-size: 16pt;
+}
+
+.word {
+	font-size: 20pt;
+	margin: 5px;
+}
+
+#selected_words {
+	margin: 2%;
+	min-height: 50px;
+}
+
+button {
+	background: none;
+	border: none;
+}
+
+button:hover {
+	color: yellow;
+}
+
+button:disabled {
+	color: gray;
+}
