@@ -58138,9 +58138,4 @@ const word_list = new Set([
 	"zulus",
 ])
 
-function get_dictionary(custom_words) {
-	const custom_words_set = new Set(custom_words)
-	return word_list.union(custom_words_set)
-}
-
-export { get_dictionary }
+export { word_list }

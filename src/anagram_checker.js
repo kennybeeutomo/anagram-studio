@@ -1,46 +1,48 @@
 import { Word } from "./word.js"
 
-function freq_difference(f1, f2) {
-	let freq = { ...f1 }
-	freq_op(freq, f2, (a, b) => a - b)
-	return freq
-}
-
-function freq_op(f1, f2, op) {
-	for (const letter of "abcdefghijklmnopqrstuvwxyz") {
-		f1[letter] = op(f1[letter], f2[letter])
-	}
-}
-
-function freq_valid(freq) {
-	for (const letter of "abcdefghijklmnopqrstuvwxyz") {
-		if (freq[letter] < 0) { return false }
+function freq_gt(f1, f2) {
+	for (const letter in f1) {
+		if (f1[letter] < f2[letter]) return false
 	}
 	return true
 }
 
-function sort_words(a) {
-	a.sort((w1, w2) => {
-		const [s1, s2] = [w1.word, w2.word]
-		const [l1, l2] = [s1.length, s2.length]
-		return l1 === l2 ? s1.localeCompare(s2) : l1 - l2
-	})
+function freq_add(f1, f2) {
+	for (const letter in f1) {
+		f1[letter] += f2[letter]
+	}
 }
 
-function anagrams(target, dictionary) {
-	const results = []
+function freq_sub(f1, f2) {
+	for (const letter in f1) {
+		f1[letter] -= f2[letter]
+	}
+}
 
-	for (const word of dictionary) {
-		const w = new Word(word)
-		const freq_diff = freq_difference(target.freq, w.freq)
-		if (freq_valid(freq_diff)) {
-			results.push(w)
+class AnagramFinder {
+	constructor(dictionary) {
+		if (dictionary) this.set_dictionary(dictionary)
+	}
+
+	set_dictionary(dictionary) {
+		this.dictionary_words = []
+		for (const word of dictionary) {
+			this.dictionary_words.push(new Word(word))
 		}
 	}
 
-	sort_words(results)
+	find_anagrams(target) {
+		const results = []
 
-	return results
+		for (const word of this.dictionary_words) {
+			if (word.word.length > target.word.length) continue
+			if (freq_gt(target.freq, word.freq)) results.push(word)
+		}
+
+		return results
+	}
+
+	dictionary_words = []
 }
 
-export { freq_difference, freq_op, freq_valid, anagrams }
+export { freq_gt, freq_add, freq_sub, AnagramFinder }

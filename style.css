@@ -24,6 +24,10 @@ body {
 	position-area: bottom;
 }
 
+.textarea_wrapper {
+	padding: 8px 0px;
+}
+
 textarea {
 	color: black;
 	text-shadow: none;
