@@ -1,7 +1,7 @@
 class Word {
 	constructor(str) {
 		this.word = str.toLowerCase().replace(/[^a-z]/, "")
-		for (let letter of this.word) {
+		for (const letter of this.word) {
 			this.freq[letter]++
 		}
 	}

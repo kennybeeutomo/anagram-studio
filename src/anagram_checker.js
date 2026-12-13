@@ -2,16 +2,18 @@ import { Word } from "./word.js"
 
 function freq_difference(f1, f2) {
 	let freq = { ...f1 }
-
-	for (let letter of "abcdefghijklmnopqrstuvwxyz") {
-		freq[letter] = f1[letter] - f2[letter]
-	}
-
+	freq_op(freq, f2, (a, b) => a - b)
 	return freq
 }
 
+function freq_op(f1, f2, op) {
+	for (const letter of "abcdefghijklmnopqrstuvwxyz") {
+		f1[letter] = op(f1[letter], f2[letter])
+	}
+}
+
 function freq_valid(freq) {
-	for (let letter of "abcdefghijklmnopqrstuvwxyz") {
+	for (const letter of "abcdefghijklmnopqrstuvwxyz") {
 		if (freq[letter] < 0) { return false }
 	}
 	return true
@@ -21,14 +23,14 @@ function sort_words(a) {
 	a.sort((w1, w2) => {
 		const [s1, s2] = [w1.word, w2.word]
 		const [l1, l2] = [s1.length, s2.length]
-		return l1 === l2 ? s1 - s2 : l1 - l2
+		return l1 === l2 ? s1.localeCompare(s2) : l1 - l2
 	})
 }
 
 function anagrams(target, dictionary) {
 	const results = []
 
-	for (let word of dictionary) {
+	for (const word of dictionary) {
 		const w = new Word(word)
 		const freq_diff = freq_difference(target.freq, w.freq)
 		if (freq_valid(freq_diff)) {
@@ -41,4 +43,4 @@ function anagrams(target, dictionary) {
 	return results
 }
 
-export { freq_difference, freq_valid, anagrams }
+export { freq_difference, freq_op, freq_valid, anagrams }
