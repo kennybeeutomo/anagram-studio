@@ -16,12 +16,9 @@ const anagram_finder = new AnagramFinder(word_list)
 const state = {
 	word: null,
 	freq: null,
-	anagrams: [],
-	selected: new Set(),
+	anagram_buttons: new Map(),
 	custom_anagram_finder: new AnagramFinder()
 }
-
-const anagram_buttons = new Map()
 
 function get_custom_words() {
 	const custom_words = new Set()
@@ -41,17 +38,18 @@ function ui_select_word(word) {
 	word_element.className = "word"
 	selected_words.appendChild(word_element)
 	word_element.addEventListener("click", () => {
-		deselect(word)
+		freq_add(state.freq, word.freq)
+		ui_update_anagrams()
 		word_element.remove()
 	})
 }
 
-function ui_init_anagrams() {
+function ui_init_anagrams(anagrams) {
 	selected_words.innerHTML = ""
 	anagram_words.innerHTML = ""
-	anagram_buttons.clear()
+	state.anagram_buttons.clear()
 
-	for (const word of state.anagrams) {
+	for (const word of anagrams) {
 		const word_element = document.createElement("button")
 		word_element.textContent = word.word
 		if (word.word.length === state.word.word.length) {
@@ -62,38 +60,25 @@ function ui_init_anagrams() {
 		}
 		word_element.className = "word"
 		word_element.addEventListener("click", () => {
-			select(word)
+			freq_sub(state.freq, word.freq)
+			ui_update_anagrams()
 			ui_select_word(word)
 		})
 
-		anagram_buttons.set(word, word_element)
+		state.anagram_buttons.set(word, word_element)
 
 		anagram_words.appendChild(word_element)
 	}
 }
 
 function ui_update_anagrams() {
-	for (const [word, word_element] of anagram_buttons.entries()) {
+	for (const [word, word_element] of state.anagram_buttons.entries()) {
 		if (freq_gt(state.freq, word.freq)) {
 			word_element.removeAttribute("disabled")
 		} else {
 			word_element.setAttribute("disabled", "")
 		}
 	}
-}
-
-function select(word) {
-	state.selected.add(word)
-	freq_sub(state.freq, word.freq)
-
-	ui_update_anagrams()
-}
-
-function deselect(word) {
-	state.selected.delete(word)
-	freq_add(state.freq, word.freq)
-
-	ui_update_anagrams()
 }
 
 function sort_words(words) {
@@ -109,13 +94,12 @@ function sort_words(words) {
 function confirm() {
 	state.word = new Word(word_input.value)
 	state.freq = { ...state.word.freq }
-	state.anagrams = sort_words([
+	state.anagram_buttons = new Map()
+
+	ui_init_anagrams(sort_words([
 		...anagram_finder.find_anagrams(state.word),
 		...state.custom_anagram_finder.find_anagrams(state.word)
-	])
-	state.selected = new Set()
-
-	ui_init_anagrams()
+	]))
 }
 
 word_input.addEventListener("keypress", (event) => {
